@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "todo-console-app"
+version = "1.0.0"
+description = "A command-line todo application built for Hackathon II with full CRUD functionality"
+readme = "README.md"
+authors = [
+    {name = "Ahmed Zai", email = "ahmedzai73@gmail.com"},
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+    "Topic :: Office/Business :: Scheduling",
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pytest>=7.0.0",
+    "coverage>=7.0.0",
+    "pytest-cov>=7.0.0"
+]
+
+[project.scripts]
+todo-app = "todo_app.main:main"
+
+[project.urls]
+Homepage = "https://github.com/ahmedzai/todo-console-app"
+Repository = "https://github.com/ahmedzai/todo-console-app"
+
+[tool.setuptools]
+packages = ["todo_app"]
+package-dir = {"" = "src"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = ["-v"]
